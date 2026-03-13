@@ -1,0 +1,48 @@
+type User @table {
+  email: String!
+  hashedPassword: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+}
+
+type Website @table {
+  name: String!
+  urlSlug: String!
+  templateName: String!
+  isPublished: Boolean!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  customCSS: String
+  user: User!
+}
+
+type PageSection @table {
+  sectionType: String!
+  title: String!
+  orderIndex: Int!
+  content: String
+  imageUrl: String
+  videoUrl: String
+  ctaButtonText: String
+  ctaButtonLink: String
+  website: Website!
+}
+
+type BlogPost @table {
+  title: String!
+  content: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  isPublished: Boolean!
+  imageUrl: String
+  tags: [String]
+  website: Website!
+}
+
+type SocialLink @table {
+  platform: String!
+  url: String!
+  website: Website!
+}

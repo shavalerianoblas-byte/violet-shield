@@ -1,0 +1,47 @@
+query ListPublishedWebsites @auth(level: PUBLIC, insecureReason: "This operation is safe to expose to the public as it only lists published websites.") {
+  websites(where: {isPublished: {eq: true}}) {
+    id
+    name
+    urlSlug
+    description
+    templateName
+    user {
+      id
+      displayName
+    }
+  }
+}
+
+query GetMyWebsites @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it filters by auth.uid.") {
+  websites(where: {userId: {eq_expr: "auth.uid"}}) {
+    id
+    name
+    urlSlug
+    isPublished
+    createdAt
+    updatedAt
+  }
+}
+
+mutation CreateWebsite($name: String!, $urlSlug: String!, $templateName: String!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users as it creates a website for the authenticated user.") {
+  website_insert(data: {
+    name: $name,
+    urlSlug: $urlSlug,
+    templateName: $templateName,
+    isPublished: false,
+    createdAt_expr: "request.time",
+    updatedAt_expr: "request.time",
+    userId_expr: "auth.uid"
+  }) {
+    id
+  }
+}
+
+mutation UpdateWebsiteDescription($websiteId: UUID!, $description: String!) @auth(expr: "resource.user.id == auth.uid", insecureReason: "This operation is safe as it ensures the user only updates their own website's description.") {
+  website_update(
+    key: {id: $websiteId},
+    data: {description: $description, updatedAt_expr: "request.time"}
+  ) {
+    id
+  }
+}

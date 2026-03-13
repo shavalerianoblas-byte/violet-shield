@@ -1,0 +1,102 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This is a seed data mutation for development purposes and should only be run by authenticated users.") {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      email: "john.doe@example.com",
+      hashedPassword: "hashedpassword1",
+      createdAt: "2023-01-01T10:00:00Z",
+      displayName: "John Doe",
+      photoUrl: "https://example.com/johndoe.jpg"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440001",
+      email: "jane.smith@example.com",
+      hashedPassword: "hashedpassword2",
+      createdAt: "2023-01-02T11:00:00Z",
+      displayName: "Jane Smith",
+      photoUrl: "https://example.com/janesmith.jpg"
+    }
+  ])
+  website_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440010",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      name: "John's Blog",
+      urlSlug: "johns-blog",
+      templateName: "default",
+      isPublished: true,
+      createdAt: "2023-01-05T12:00:00Z",
+      updatedAt: "2023-01-05T12:00:00Z",
+      description: "This is John's personal blog about technology.",
+      customCSS: "body { font-family: 'Arial'; }"
+    },
+    {
+      id: "550e8400-e29b-41d4-a716-446655440011",
+      userId: "550e8400-e29b-41d4-a716-446655440001",
+      name: "Jane's Portfolio",
+      urlSlug: "jane-portfolio",
+      templateName: "creative",
+      isPublished: false,
+      createdAt: "2023-01-06T13:00:00Z",
+      updatedAt: "2023-01-06T13:00:00Z",
+      description: "My online portfolio showcasing my work."
+    }
+  ])
+  blogPost_insertMany(data: [
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440010",
+      title: "First Post on FDC",
+      content: "This is my first blog post using Firebase Data Connect!",
+      createdAt: "2023-01-07T14:00:00Z",
+      updatedAt: "2023-01-07T14:00:00Z",
+      isPublished: true,
+      tags: ["Firebase", "Data Connect", "GraphQL"]
+    },
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440010",
+      title: "A Deep Dive into Web Development",
+      content: "Exploring advanced concepts in modern web development.",
+      createdAt: "2023-01-08T15:00:00Z",
+      updatedAt: "2023-01-08T15:00:00Z",
+      isPublished: true,
+      imageUrl: "https://example.com/webdev.jpg",
+      tags: ["Web Development", "Frontend", "Backend"]
+    }
+  ])
+  pageSection_insertMany(data: [
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440011",
+      sectionType: "Hero",
+      title: "Welcome to My Portfolio",
+      orderIndex: 1,
+      content: "I am a passionate designer and developer.",
+      ctaButtonText: "View My Work",
+      ctaButtonLink: "/work"
+    },
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440011",
+      sectionType: "About",
+      title: "About Me",
+      orderIndex: 2,
+      content: "Learn more about my skills and experience.",
+      imageUrl: "https://example.com/profile.jpg"
+    }
+  ])
+  socialLink_insertMany(data: [
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440010",
+      platform: "Twitter",
+      url: "https://twitter.com/johndoe"
+    },
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440010",
+      platform: "LinkedIn",
+      url: "https://linkedin.com/in/johndoe"
+    },
+    {
+      websiteId: "550e8400-e29b-41d4-a716-446655440011",
+      platform: "GitHub",
+      url: "https://github.com/janesmith"
+    }
+  ])
+}
