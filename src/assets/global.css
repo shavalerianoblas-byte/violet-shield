@@ -1,0 +1,41 @@
+:root {
+  --lavender-light: #A393BF;
+  --lavender-mid: #9882AC;
+  --violet-deep: #73648A;
+  --dark-purple: #453750;
+  --night-black: #0C0910;
+  --success-green: #00FF88;
+  --alert-red: #FF4B4B;
+  --warning-orange: #FFB800;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--night-black);
+  color: white;
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-card {
+  background: rgba(115, 100, 138, 0.1);
+  border: 1px solid rgba(163, 147, 191, 0.2);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.btn-primary {
+  background-color: var(--lavender-mid);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background-color: var(--lavender-light);
+  transform: translateY(-2px);
+}
